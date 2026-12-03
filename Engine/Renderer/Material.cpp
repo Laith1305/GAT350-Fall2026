@@ -56,7 +56,7 @@ namespace nu
 		// shaders
 		std::string vertexShaderName;
 		JSON_READ_NAME(document, "vertex_shader", vertexShaderName);
-		if (!vertexShaderName.empty()) 
+		if (!vertexShaderName.empty())
 			m_vertexShader = Resources().Get<nu::Shader>(vertexShaderName, renderer);
 
 		std::string fragmentShaderName;
@@ -75,6 +75,11 @@ namespace nu
 		m_pipeline.AddVertexAttribute(1, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, offsetof(Model::Vertex, texcoord));
 		m_pipeline.AddVertexAttribute(2, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, normal));
 		m_pipeline.AddVertexAttribute(3, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, tangent));
+
+		if (JSON_HAS_NAME(document, "pipeline")){
+			m_pipeline.Read(JSON_GET_NAME(document, "pipeline"));
+		}
+
 
 		if (!m_pipeline.Create(*m_vertexShader, *m_fragmentShader, renderer.GetGPUDevice(), renderer.GetWindow()))
 		{

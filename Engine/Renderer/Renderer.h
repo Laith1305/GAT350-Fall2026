@@ -6,6 +6,7 @@
 
 namespace nu
 {
+	class Texture;
 	class Renderer 
 	{
 	public:
@@ -18,6 +19,14 @@ namespace nu
 
 		bool BeginFrame();
 		bool EndFrame();
+
+		void BeginRenderPass();
+		void BeginRenderPass(Texture& colorTexture, Texture& depthTexture);
+
+
+
+		void EndRenderPass();
+
 
 		void SetColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a = 255) const;
 		void SetColor(float r, float g, float b, float a = 1.0f) const;
@@ -49,7 +58,6 @@ namespace nu
 		void CreateDepthBuffer();
 		void SetClearColor(const glm::vec3& color) { m_clearColor = color; }
 		const glm::vec3& GetClearColor() const { return m_clearColor; }
-		void EndRenderPass();
 		SDL_GPUCommandBuffer* GetGPUCommandBuffer() const { return m_commandBuffer; }
 		SDL_GPUTexture* GetGPUSwapchainTexture() const { return m_swapchainTexture; }
 

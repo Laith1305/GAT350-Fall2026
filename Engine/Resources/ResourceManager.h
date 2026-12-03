@@ -22,9 +22,17 @@ namespace nu
 		const auto& GetAll() const { return m_resources; }
 
 
-		template<std::derived_from<Resource> T = Resource>
-		bool AddResource(const std::string& name, const res_t<T>& resource);
-
+		//template<std::derived_from<Resource> T = Resource>
+		bool AddResource(const std::string& name, const res_t<Resource>& resource) {
+			auto iter = m_resources.find(name);
+			if (iter != m_resources.end()) {
+				std::cerr << "Resource already exists: " << name << std::endl;
+				return false;
+			}
+			resource->SetName(name);
+			m_resources[name] = resource;
+			return true;
+		}
 		void Clear() { m_resources.clear(); }
 
 
@@ -109,11 +117,7 @@ namespace nu
 		return resource;
 	}
 
-	template<std::derived_from<Resource> T>
-	inline bool ResourceManager::AddResource(const std::string& name, const res_t<T>& resource)
-	{
-		return false;
-	}
+	
 
 
 	inline ResourceManager& Resources() { return ResourceManager::Instance(); }

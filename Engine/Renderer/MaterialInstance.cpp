@@ -130,6 +130,7 @@ namespace nu
 		ImGui::SliderFloat("Normal Strength", &m_data.normalStrength, 2, 256);
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1);
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1);
+		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
 
 
 		ImGui::TextColored({ 0, 1, 0, 1 }, "Textures");

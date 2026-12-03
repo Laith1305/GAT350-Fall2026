@@ -1,6 +1,7 @@
 #include "Engine.h"
 #include "Framework/Scene.h"
 #include "Core/File.h"
+#include "Resources/ResourceManager.h"
 
 
 #define GLM_ENABLE_EXPERIMENTAL 
@@ -9,6 +10,9 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include "Components/CameraComponent.h"
+
+#define RTT
+
 
 
 using namespace nu;
@@ -29,6 +33,29 @@ int main()
 
     // INITIALIZATION
     Engine::Instance().Initialize();
+    auto& renderer = Engine::Instance().GetRenderer();
+
+	auto colorTexture = std::make_shared<Texture>();
+    colorTexture->Create(
+        512,
+        512,
+        SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,
+        SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
+        renderer
+    );
+
+	Resources().AddResource("render_texture", colorTexture);
+
+
+	auto depthTexture = std::make_shared<Texture>();
+    depthTexture->Create(
+        512,
+        512,
+        SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
+        SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
+        renderer
+    );
+
 
     Scene scene;
 	scene.Load("Scenes/scene-skybox.json");
@@ -53,7 +80,7 @@ int main()
     float scale = 0.5f;
     glm::vec4 color = { 1, 1, 1, 1 };
 
-    auto& renderer = Engine::Instance().GetRenderer();
+    //auto& renderer = Engine::Instance().GetRenderer();
 
     // MAIN LOOP
     bool quit = false;
@@ -82,26 +109,55 @@ int main()
         Engine::Instance().Update();
         float dt = Engine::Instance().GetTime().GetDeltaTime();
         float time = Engine::Instance().GetTime().GetTime();
+       
+        //SCENE
+		scene.Update(dt);
 
+        //EDITOR
 		Engine::Instance().GetEditor().BeginFrame();
 		Engine::Instance().GetEditor().Update(scene);
 
-       
-		scene.Update(dt);
-
 
         //Render
-        renderer.BeginFrame();
-
-		scene.Draw(renderer);
-        Engine::Instance().GetRenderer().EndRenderPass();
-        Engine::Instance().GetEditor().Draw(renderer);
+#ifndef RTT
+        if (renderer.BeginFrame()) {
 
 
-        renderer.EndFrame();
+		    scene.Draw(renderer);
+            Engine::Instance().GetRenderer().EndRenderPass();
+            Engine::Instance().GetEditor().Draw(renderer);
 
 
+            renderer.EndFrame();
+        }
 
+#else
+        if (renderer.BeginFrame()) {
+
+			//render to texture
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+			scene.GetActorByName("Cube")->SetActive(false);
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            Engine::Instance().GetRenderer().EndRenderPass();
+            
+            
+            //render to screen
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            Engine::Instance().GetRenderer().EndRenderPass();
+
+
+            Engine::Instance().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+
+
+#endif
 
     }
 

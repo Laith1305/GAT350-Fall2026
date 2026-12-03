@@ -42,10 +42,13 @@ namespace nu
 
 		FrameUniform frameUniform{};
 
-		auto camera = GetActorByName("Camera");
+		auto cameras = GetActorsByTag("Camera");
 
-		if (camera) {
+		for(auto camera : cameras) {
+
+			if (camera->IsActive() == false) continue;
 			auto cameraComponent = camera->GetComponent<CameraComponent>();
+
 
 			if (cameraComponent) {
 				frameUniform.cameraPosition = camera->GetTransform().position;
@@ -53,8 +56,10 @@ namespace nu
 				frameUniform.projection = cameraComponent->GetProjection();
 				frameUniform.viewProjection = frameUniform.projection * frameUniform.view;
 
-				renderer.SetVertexUniform(UniformSlot::Frame, &frameUniform, sizeof(FrameUniform));
-				renderer.SetFragmentUniform(UniformSlot::Frame, &frameUniform, sizeof(FrameUniform));
+				renderer.SetVertexUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+				renderer.SetFragmentUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+
+				break;
 
 
 			}
