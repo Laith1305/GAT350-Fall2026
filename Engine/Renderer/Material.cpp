@@ -27,6 +27,11 @@ namespace nu
 			return false;
 		}
 
+		std::string material_type;
+		JSON_READ(document, material_type);
+
+			
+
 		JSON_READ_NAME(document, "base_color", m_defaults.baseColor);
 		JSON_READ_NAME(document, "specular_color", m_defaults.specularColor);
 		JSON_READ_NAME(document, "shininess", m_defaults.shininess);

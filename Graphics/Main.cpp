@@ -11,8 +11,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "Components/CameraComponent.h"
 
-#define RTT
-//#define POST_PROCESS
+//#define RTT
+#define POST_PROCESS
 
 
 
