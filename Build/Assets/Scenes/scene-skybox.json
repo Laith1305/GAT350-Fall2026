@@ -79,6 +79,23 @@
       ]
     },
     {
+      "name": "Light3",
+      "type": "Actor",
+      "tag": "Light",
+      "transform": {
+        "position": [ 0, 5, 0 ]
+      },
+      "components": [
+        {
+          "type": "LightComponent",
+          "light_type": "point",
+          "color": [ 1, 1, 1 ],
+          "intensity": 1.0,
+          "range": 40.0
+        }
+      ]
+    },
+    {
       "name": "skybox",
       "type": "Actor",
       "components": [
