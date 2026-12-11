@@ -132,6 +132,7 @@
         {
           "type": "ModelComponent",
           "model": "models/ogre.obj",
+          "normal_map": "textures/ogre_normal.bmp",
           "materials": [ "materials/ogre.instance.json" ]
         }
       ]
@@ -147,6 +148,21 @@
         {
           "type": "ModelComponent",
           "model": "models/sphere.obj",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "SkateBoard",
+      "type": "Actor",
+      "active": true,
+      "transform": {
+        "position": [ 2, 0, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/Skateboard/Skateboard.glb",
           "materials": [ "materials/refraction.instance.json" ]
         }
       ]

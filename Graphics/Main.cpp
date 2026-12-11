@@ -11,8 +11,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "Components/CameraComponent.h"
 
-//#define RTT
-#define POST_PROCESS
+#define RTT
+//#define POST_PROCESS
 
 
 
@@ -127,7 +127,7 @@ int main()
             //render to texture
             scene.GetActorByName("CameraA")->SetActive(false);
             scene.GetActorByName("CameraB")->SetActive(true);
-            scene.GetActorByName("Cube")->SetActive(false);
+            scene.GetActorByName("SkateBoard")->SetActive(false);
 
 
             renderer.BeginRenderPass(*colorTexture, *depthTexture);
@@ -138,7 +138,7 @@ int main()
             //render to screen
             scene.GetActorByName("CameraA")->SetActive(true);
             scene.GetActorByName("CameraB")->SetActive(false);
-            scene.GetActorByName("Cube")->SetActive(false);
+            scene.GetActorByName("SkateBoard")->SetActive(false);
 
             renderer.BeginRenderPass();
             scene.Draw(renderer);
